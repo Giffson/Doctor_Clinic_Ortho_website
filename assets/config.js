@@ -47,24 +47,35 @@ const SITE_CONFIG = {
   // publishing. Do not publish medical credentials that cannot be verified.
   // ---------------------------------------------------------------------
   DOCTOR: {
-    name: "Dr. Sugo",
-    credentials: "MBBS, MS (Orthopaedics) — add registration number",
-    experience: "12+ years",
-    bio: "Dr. Sugo founded Doc.Sugo's Ortho Care to make bone and joint treatment easy to understand for every patient — from young athletes to grandparents. Every consultation starts with listening, before any treatment plan is suggested.",
-    specialties: ["Knee & Joint Care", "Sports Injury", "Spine Care", "Post-Surgical Rehab", "Diabetic Foot Care"]
+    name: "Dr. Sudarsana Gopalan N",
+    credentials: "MBBS, DNB (Orthopaedics) — Fellowship in Arthroplasty & Arthroscopy — Fellowship in Adult Reconstruction (Singapore) — AO Trauma Masters — Certified Robotic Joint Replacement Surgeon",
+    experience: "5,000+ surgeries",
+    bioParagraphs: [
+      "Dr. Sudarsana Gopalan N is a highly trained Orthopaedic Surgeon from Avadi, Chennai, specialising in Joint Replacement, Sports Injuries, Arthroscopy, Trauma Surgery and Orthobiologics. He is a Certified Robotic Joint Replacement Surgeon and has been part of over 5,000 orthopaedic surgeries, including 2,000+ joint replacements and 1,000+ arthroscopic procedures.",
+      "He completed his MBBS with distinction from Pondicherry University in 2015, trained in Orthopaedics at Manipal Hospital, Bengaluru, and earned his DNB in 2021. He then completed a Clinical Fellowship in Arthroplasty and Arthroscopy at Manipal Hospital (2024), followed by an advanced Fellowship in Adult Reconstruction (Hip & Knee) at Singapore General Hospital (2025), gaining hands-on experience in robotic and computer-navigation-assisted joint replacement.",
+      "He holds a Master's-level AO Trauma certification in Pelvi-Acetabular Trauma Surgery (2023), and served as Orthopaedic Consultant for the Royal Challengers Bengaluru medical team during IPL 2023 and 2024. He believes accurate diagnosis begins with meticulous clinical evaluation, with clear communication and compassionate care central to good outcomes. He currently practices at Kauvery Hospital, Vadapalani, and Mahalakshmi Hospital, Ambattur."
+    ],
+    specialties: ["Robotic & Conventional Joint Replacement", "Revision Joint Replacement", "Knee & Shoulder Arthroscopy", "Shoulder Replacement", "Trauma & Fracture Management", "Spinal Decompression", "Orthobiologics (PRP)", "Image-Guided Pain Relief"]
   },
 
-  // Awards / recognitions — replace with real, verifiable achievements
+  // Real, verifiable achievements and training milestones
   AWARDS: [
-    { title: "Excellence in Orthopaedic Care", org: "Add awarding body — Add Year" },
-    { title: "Patient Choice Recognition", org: "Add awarding body — Add Year" },
-    { title: "Best Physiotherapy Practice", org: "Add awarding body — Add Year" }
+    { title: "Fellowship in Adult Reconstruction (Hip & Knee)", org: "Singapore General Hospital — 2025" },
+    { title: "Certified Robotic Joint Replacement Surgeon", org: "Bangkok & Singapore — 2025" },
+    { title: "AO Trauma Masters — Pelvi-Acetabular Trauma Surgery", org: "AO Trauma Association, Bengaluru — 2023" },
+    { title: "Clinical Fellowship in Arthroplasty & Arthroscopy", org: "Manipal Hospital, Bengaluru — 2024" },
+    { title: "Orthopaedic Consultant, Medical Emergency Team", org: "Royal Challengers Bengaluru (IPL) — 2023 & 2024" },
+    { title: "5,000+ Orthopaedic Surgeries", org: "2,000+ Joint Replacements · 1,000+ Arthroscopic Procedures" }
   ],
 
-  // Press / publications — replace with real links once available
+  // Published research — replace url values with real DOI/journal links once available
   PRESS: [
-    { outlet: "Add publication name", title: "Add article title", url: "#" },
-    { outlet: "Add publication name", title: "Add article title", url: "#" }
+    { outlet: "Int. J. of Orthopaedics Sciences, 2022; 8(3): 109-110", title: "Stress fracture of the clavicle in a case of Frozen Shoulder: Case report and Review", url: "#" },
+    { outlet: "Int. J. of Orthopaedics Sciences, 2023; 9(1): 324-327", title: "Multiple Hole Drilling in Osteonecrosis of Femoral Head — A Promising and Better Method of Core Decompression in the Asian Population", url: "#" },
+    { outlet: "Int. J. of Case Reports in Orthopaedics, 2023; 5(1): 86-89", title: "Oncological and Functional Outcome in a Rare Case of Clear Cell Chondrosarcoma of the Proximal Femur", url: "#" },
+    { outlet: "Int. J. of Orthopaedics Sciences, 2024; 10(1): 182-191", title: "Functional Outcomes of High Tibial Osteotomy for Symptomatic Medial Compartment Osteoarthritis in Middle-Aged Patients", url: "#" },
+    { outlet: "Int. J. of Orthopaedics Sciences, 2025; 11(4): 123-131", title: "Functional Outcome of Single vs Double Hamstring Tendon ACL Reconstruction With and Without Internal Bracing", url: "#" },
+    { outlet: "Int. J. of Orthopaedics Sciences, 2025; 11(4): 165-174", title: "Intramedullary Nailing vs Plate Fixation in Mid-Shaft Clavicle Fractures — A Comparative Study", url: "#" }
   ],
 
   // Language toggle (optional). Set to false to hide the language switcher entirely.
@@ -90,7 +101,7 @@ const SITE_CONFIG = {
   // ---------------------------------------------------------------------
   PROVIDERS: [
     "No preference — anyone available",
-    "Dr. Sugo (Orthopaedic Consultant)",
+    "Dr. Sudarsana Gopalan N (Orthopaedic Consultant)",
     "Physiotherapy Team"
   ],
 

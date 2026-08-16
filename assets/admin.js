@@ -5,14 +5,21 @@ document.addEventListener('DOMContentLoaded', () => {
   const pwBtn = document.getElementById('adminUnlock');
   const pwError = document.getElementById('adminLockError');
 
+  function getSession(key){
+    try { return sessionStorage.getItem(key); } catch (err) { return null; }
+  }
+  function setSession(key, val){
+    try { sessionStorage.setItem(key, val); } catch (err) { /* private-browsing etc — ignore, just re-ask next load */ }
+  }
+
   function unlock(){
-    sessionStorage.setItem('docsugo_admin_ok', '1');
+    setSession('docsugo_admin_ok', '1');
     lock.style.display = 'none';
     wrap.classList.add('show');
     loadAppointments();
   }
 
-  if (sessionStorage.getItem('docsugo_admin_ok') === '1') {
+  if (getSession('docsugo_admin_ok') === '1') {
     unlock();
   }
 

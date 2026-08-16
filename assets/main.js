@@ -1,22 +1,36 @@
-/* ===== Mobile menu ===== */
+/* ===== Mobile menu (full-screen, single panel — see styles.css) ===== */
 document.addEventListener('DOMContentLoaded', () => {
   const menuToggle = document.getElementById('menuToggle');
   const navlinks = document.querySelector('.navlinks');
+
   if (menuToggle && navlinks) {
+    function closeMenu(){
+      document.documentElement.classList.remove('nav-open');
+      document.body.classList.remove('nav-open');
+      menuToggle.setAttribute('aria-label', 'Open menu');
+    }
+    function openMenu(){
+      document.documentElement.classList.add('nav-open');
+      document.body.classList.add('nav-open');
+      menuToggle.setAttribute('aria-label', 'Close menu');
+    }
+
     menuToggle.addEventListener('click', () => {
-      const isOpen = navlinks.classList.toggle('mobile-open');
-      navlinks.style.display = isOpen ? 'flex' : 'none';
-      navlinks.style.flexDirection = 'column';
-      navlinks.style.position = 'absolute';
-      navlinks.style.top = '74px';
-      navlinks.style.left = '0';
-      navlinks.style.right = '0';
-      navlinks.style.background = '#fff';
-      navlinks.style.padding = '16px 24px';
-      navlinks.style.borderBottom = '2px solid var(--line)';
-      navlinks.style.gap = '4px';
-      navlinks.style.zIndex = '80';
+      document.body.classList.contains('nav-open') ? closeMenu() : openMenu();
     });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeMenu(); });
+    // Close automatically when a nav link is tapped
+    navlinks.querySelectorAll('a').forEach(a => a.addEventListener('click', closeMenu));
+
+    // iOS Safari ignores plain overflow:hidden for touch-scrolling, so the
+    // background page can still be dragged even with the menu "locked" —
+    // this stops that, while still letting the menu's own link list scroll
+    // normally if it's ever taller than the screen.
+    document.addEventListener('touchmove', (e) => {
+      if (!document.body.classList.contains('nav-open')) return;
+      if (navlinks.contains(e.target)) return;
+      e.preventDefault();
+    }, { passive: false });
   }
 
   /* ===== FAQ accordion ===== */
@@ -43,18 +57,19 @@ document.addEventListener('DOMContentLoaded', () => {
     document.querySelectorAll('[data-review-link]').forEach(el => { el.href = SITE_CONFIG.GOOGLE_REVIEW_URL; });
   }
 
-  initBlogFilters();
-  initReveal();
-  initLanguageToggle();
-  initAbout();
-  initParallax();
+  // Each init runs independently — a failure in one (e.g. an animation
+  // API missing in an older browser/webview) must never silently block
+  // another, especially content-critical ones like initAbout().
+  [initBlogFilters, initReveal, initLanguageToggle, initAbout, initParallax].forEach(fn => {
+    try { fn(); } catch (err) { console.error(`${fn.name} failed:`, err); }
+  });
 });
 
 /* ===== Light parallax on scroll (hero decorative elements only) ===== */
 function initParallax(){
   const els = document.querySelectorAll('[data-parallax]');
   if (!els.length) return;
-  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const reduceMotion = typeof window.matchMedia === 'function' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (reduceMotion || window.innerWidth < 720) return; // skip on mobile / reduced-motion for performance & comfort
 
   let ticking = false;
@@ -75,7 +90,7 @@ function initParallax(){
 function initReveal(){
   const targets = document.querySelectorAll('.reveal, .reveal-stagger');
   if (!targets.length) return;
-  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const reduceMotion = typeof window.matchMedia === 'function' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (reduceMotion || !('IntersectionObserver' in window)) {
     targets.forEach(t => t.classList.add('in'));
     return;
@@ -138,7 +153,7 @@ const I18N = {
 
     tag_doctor: "👨‍⚕️ Meet Your Doctor", btn_doctor_profile: "Read Full Profile & Awards",
 
-    tag_about: "👨‍⚕️ About Us", head_about: "Meet Dr. Sugo & Our Care Team", sub_about: "Get to know the people looking after your bones, joints and recovery.",
+    tag_about: "👨‍⚕️ About Us", head_about: "Meet Dr. Sudarsana Gopalan N & Our Care Team", sub_about: "Get to know the people looking after your bones, joints and recovery.",
     tag_awards: "🏆 Awards & Recognition", head_awards: "Achievements our patients trust",
     tag_press: "📰 In the Press", head_press: "Featured articles & publications", sub_press: "Research contributions and media mentions.",
     tag_promise: "🤝 Our Promise", head_promise: "What guides our care",
@@ -243,14 +258,22 @@ function initLanguageToggle(){
   if (typeof SITE_CONFIG === 'undefined' || !SITE_CONFIG.ENABLE_LANGUAGE_TOGGLE) return;
   const toggles = document.querySelectorAll('.lang-toggle');
   if (!toggles.length) return;
-  const saved = localStorage.getItem('docsugo_lang') || SITE_CONFIG.DEFAULT_LANGUAGE || 'en';
+
+  function getSavedLang(){
+    try { return localStorage.getItem('docsugo_lang'); } catch (err) { return null; }
+  }
+  function saveLang(lang){
+    try { localStorage.setItem('docsugo_lang', lang); } catch (err) { /* private-browsing etc — ignore */ }
+  }
+
+  const saved = getSavedLang() || SITE_CONFIG.DEFAULT_LANGUAGE || 'en';
   applyLang(saved);
 
   toggles.forEach(toggle => {
     toggle.querySelectorAll('button').forEach(btn => {
       btn.addEventListener('click', () => {
         const lang = btn.dataset.lang;
-        localStorage.setItem('docsugo_lang', lang);
+        saveLang(lang);
         applyLang(lang);
       });
     });
@@ -277,7 +300,28 @@ function initAbout(){
   document.getElementById('doctorName').textContent = d.name;
   document.getElementById('doctorCred').textContent = d.credentials;
   document.getElementById('doctorExp').textContent = d.experience + ' experience';
-  document.getElementById('doctorBio').textContent = d.bio;
+
+  const bioWrap = document.getElementById('doctorBio');
+  if (bioWrap && d.bioParagraphs && d.bioParagraphs.length) {
+    bioWrap.innerHTML = '';
+    d.bioParagraphs.forEach((text, i) => {
+      const p = document.createElement('p');
+      p.className = 'doctor-bio-para' + (i === 0 ? '' : ' extra-para');
+      p.textContent = text;
+      bioWrap.appendChild(p);
+    });
+    if (d.bioParagraphs.length > 1) {
+      const toggle = document.createElement('button');
+      toggle.type = 'button';
+      toggle.className = 'bio-toggle';
+      toggle.textContent = 'Read full profile';
+      toggle.addEventListener('click', () => {
+        const isOpen = bioWrap.classList.toggle('bio-expanded');
+        toggle.textContent = isOpen ? 'Show less' : 'Read full profile';
+      });
+      bioWrap.appendChild(toggle);
+    }
+  }
 
   const specWrap = document.getElementById('doctorSpecialties');
   if (specWrap) {
